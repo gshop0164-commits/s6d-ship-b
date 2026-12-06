@@ -19,5 +19,7 @@ if (chars < 1 || chars > 140) {
 if (text.includes('\n') || text.includes('\r')) {
   throw new Error('line must be a single line');
 }
+// The punchline lands on "shipped" — keep that word in the line.
+if (!/shipped/i.test(text)) throw new Error('line lost its punchline word');
 writeFileSync(join(outDir, 'entry.txt'), text, 'utf8');
 console.log(`wrote entry.txt (${chars} chars)`);
